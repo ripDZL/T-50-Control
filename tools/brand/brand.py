@@ -229,8 +229,10 @@ def social(logo_img):
     f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 34)
     for i, line in enumerate(("Open-source app for the", "ZELOTES T-50 gaming mouse.", "Buttons, DPI, lighting, effects.")):
         d.text((644, 290 + i * 48), line, font=f, fill=(201, 205, 211))
-    d.rounded_rectangle((644, 470, 1010, 526), 28, fill=PINK)
-    d.text((668, 480), "Rust  \u00b7  Windows  \u00b7  MIT", font=ImageFont.truetype(F_MONO, 26), fill=(20, 20, 20))
+    tag, fm = "Rust  \u00b7  Windows  \u00b7  MIT", ImageFont.truetype(F_MONO, 26)
+    tw = d.textlength(tag, font=fm)                 # pill sized to the text
+    d.rounded_rectangle((644, 470, 644 + 24 + tw + 24, 526), 28, fill=PINK)
+    d.text((668, 498), tag, font=fm, fill=(20, 20, 20), anchor="lm")
     return im.convert("RGB")
 
 
