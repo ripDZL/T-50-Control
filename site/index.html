@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T-50 Control: a native Windows app for the ZELOTES T-50 mouse</title>
+  <meta name="description" content="Remap buttons and media keys, set DPI stages, polling rate and lighting, and run live RGB effects on the ZELOTES T-50 gaming mouse. One small Windows exe, nothing to install. Unofficial, open source.">
+  <meta name="theme-color" content="#121417">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="img/t50.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/t50.png">
+  <link rel="canonical" href="https://ripdzl.github.io/T-50-Control/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="T-50 Control">
+  <meta property="og:description" content="A native Windows app for the ZELOTES T-50: buttons, media keys, DPI, polling rate, lighting and live RGB effects.">
+  <meta property="og:url" content="https://ripdzl.github.io/T-50-Control/">
+  <meta property="og:image" content="https://ripdzl.github.io/T-50-Control/img/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="T-50 Control home">
+        <img src="img/t50.png" alt="" width="36" height="36">
+        <span>T-50 Control</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#mice">Mice</a>
+        <a href="#safety">Safety</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/ripDZL/T-50-Control">GitHub</a>
+      </nav>
+      <a class="btn btn-small js-download" href="https://github.com/ripDZL/T-50-Control/releases/latest">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <img class="logo-card" src="img/t50-logo.png" alt="T-50 Control logo: a dithered android head with its skull open on a glowing scroll wheel" width="136" height="136">
+          <h1>Your T-50, without the <span class="hl">official driver</span>.</h1>
+          <p class="lede">Remap the buttons and media keys, set the DPI stages, polling rate and lighting, and run live RGB effects on your ZELOTES T-50. One small exe, nothing to install, and it backs up the mouse before every change.</p>
+          <div class="cta">
+            <a class="btn btn-big js-download" href="https://github.com/ripDZL/T-50-Control/releases/latest">Download for Windows</a>
+            <p class="cta-meta"><span class="js-release-meta">Windows 10 and 11, portable zip</span><br>
+              <a href="https://github.com/ripDZL/T-50-Control">Source code on GitHub</a></p>
+          </div>
+          <p class="fine">Unofficial. Not made by or affiliated with ZELOTES.</p>
+        </div>
+
+        <section class="demo" aria-labelledby="demo-title">
+          <div class="demo-head">
+            <h2 id="demo-title">Try it here</h2>
+            <div class="tabs" role="tablist" aria-label="Demo">
+              <button role="tab" id="tab-fx" aria-controls="panel-fx" aria-selected="true">Live effects</button>
+              <button role="tab" id="tab-btn" aria-controls="panel-btn" aria-selected="false" tabindex="-1">Your mouse</button>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-fx" role="tabpanel" aria-labelledby="tab-fx">
+            <p class="demo-help">These are T-50 Control's own effects. In the app they run on the mouse's light bar while the window is open, and nothing is saved to the mouse.</p>
+            <div class="stage">
+              <div class="mouse">
+                <img src="img/t50-mouse.svg" alt="Drawing of the T-50 with its light bar showing the chosen effect" width="256" height="428">
+                <canvas id="bar" aria-hidden="true"></canvas>
+              </div>
+              <div>
+                <div class="picker" role="group" aria-label="Effect" id="fx">
+                  <button aria-pressed="true" data-fx="rainbow">Rainbow</button>
+                  <button aria-pressed="false" data-fx="breathe">Breathing</button>
+                  <button aria-pressed="false" data-fx="cycle">Colour cycle</button>
+                  <button aria-pressed="false" data-fx="strobe">Strobe</button>
+                  <button aria-pressed="false" data-fx="chase">Chase</button>
+                  <button aria-pressed="false" data-fx="cpu">CPU load</button>
+                </div>
+                <div class="controls">
+                  <label class="ctl">
+                    <span>Speed <output id="speedOut">5</output></span>
+                    <input type="range" id="speed" min="1" max="10" step="1" value="5">
+                  </label>
+                  <label class="ctl">
+                    <span>Brightness <output id="brightOut">7</output></span>
+                    <input type="range" id="bright" min="1" max="7" step="1" value="7">
+                  </label>
+                  <label class="ctl" id="colourCtl">
+                    <span>Colour</span>
+                    <input type="color" id="colour" value="#3cc8b4">
+                  </label>
+                </div>
+              </div>
+            </div>
+            <p class="demo-note">The mouse stores 4 bits per colour channel and 8 brightness levels; the app works within those.</p>
+          </div>
+
+          <div class="panel" id="panel-btn" role="tabpanel" aria-labelledby="tab-btn" hidden>
+            <p class="demo-help">Click, scroll and press the side buttons inside the box. Each button lights up as Windows reports it, with the number it has in T-50 Control's Buttons page.</p>
+            <p class="touch-note">This test needs a mouse. Open the page on your PC to try it.</p>
+            <div class="pad" id="pad" tabindex="0" aria-label="Button test area">Click or scroll here</div>
+            <ul class="btns" aria-live="polite">
+              <li data-b="0"><span>Left &middot; 1</span><span class="num" id="b0">0</span></li>
+              <li data-b="2"><span>Right &middot; 3</span><span class="num" id="b2">0</span></li>
+              <li data-b="1"><span>Middle &middot; 2</span><span class="num" id="b1">0</span></li>
+              <li data-b="up"><span>Wheel up</span><span class="num" id="bup">0</span></li>
+              <li data-b="4"><span>Forward &middot; 4</span><span class="num" id="b4">0</span></li>
+              <li data-b="3"><span>Back &middot; 5</span><span class="num" id="b3">0</span></li>
+              <li data-b="down"><span>Wheel down</span><span class="num" id="bdown">0</span></li>
+              <li data-b="cps"><span>Clicks / s</span><span class="num" id="bcps">0</span></li>
+            </ul>
+            <p class="demo-note">Numbers follow the T-50's factory layout. Buttons set to DPI, lighting or media keys are handled by the mouse or Windows and never reach a web page.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="shot-band" aria-label="App screenshot">
+      <div class="wrap">
+        <figure class="window">
+          <img src="img/buttons.png" width="1180" height="760" alt="T-50 Control's Buttons page: a drawing of the mouse with numbered buttons next to a list of what each button does.">
+          <figcaption>Buttons page in the Dark Grey theme. Pick a function for each button, press Apply.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="wrap">
+        <h2 class="section-title">What you can do</h2>
+
+        <article class="row">
+          <div class="row-text">
+            <h3>Six DPI stages, your colours</h3>
+            <p>Set each of the six stages from 200 to 12,800 DPI, switch stages on or off, and pick the colour the mouse's DPI light shows for each one. The DPI button steps through the stages that are on.</p>
+            <p>Polling rate (125 to 1000 Hz), the rapid-fire interval, and Windows' own pointer speed and precision are on the same page.</p>
+          </div>
+          <div class="row-media crop crop-dpi">
+            <img src="img/dpi.png" width="1180" height="760" alt="" loading="lazy">
+          </div>
+        </article>
+
+        <article class="row">
+          <div class="row-text">
+            <h3>Every button, including media keys</h3>
+            <p>Give any of the nine buttons a click, back or forward, DPI up or down, double click, rapid fire, show desktop, lighting or profile switching, or one of eleven media keys like play/pause, next track and volume.</p>
+            <p>Both button groups are editable: the mode button under the mouse switches between them, and T-50 Control shows which one is active. A drawing numbers each button, so you know which one you are changing.</p>
+          </div>
+          <div class="row-media crop crop-buttons">
+            <img src="img/buttons.png" width="1180" height="760" alt="" loading="lazy">
+          </div>
+        </article>
+
+        <article class="row">
+          <div class="row-text">
+            <h3>Lighting, and effects of its own</h3>
+            <p>All thirteen effects of the official driver, with speed, brightness, direction and symmetry where the effect uses them. Apply, and watch the mouse.</p>
+            <p>The Effects page goes further: rainbow, breathing, colour cycle, strobe and a CPU-load meter drawn live on the light bar while T-50 Control is open, never saved to the mouse.</p>
+          </div>
+          <div class="row-media crop crop-effects">
+            <img src="img/effects.png" width="1180" height="760" alt="" loading="lazy">
+          </div>
+        </article>
+
+        <div class="pair">
+          <article>
+            <h3>A backup before every change</h3>
+            <p>Each Apply saves the mouse's settings to a file first, writes only what changed and reads it back. The Backups page lists every backup and restores any of them with one click.</p>
+          </article>
+          <article>
+            <h3>Scriptable</h3>
+            <p>The <code>t50-cli</code> tool next to the app lists the mouse, prints and decodes its memory, changes DPI, buttons and lighting from a script, and restores backups.</p>
+          </article>
+          <article>
+            <h3>Easy on your PC</h3>
+            <p>No installer, no background service, no tray app that runs all day. The window is drawn on the processor, so no graphics driver is loaded.</p>
+          </article>
+          <article>
+            <h3>Easy on your eyes</h3>
+            <p>Six themes, including two colour-blind themes, and eight free fonts such as Atkinson Hyperlegible Next and JetBrains Mono, all checked for readable contrast.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mice" class="keyboards">
+      <div class="wrap narrow">
+        <h2 class="section-title">Supported mice</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Mouse</th><th scope="col">USB ID</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ZELOTES T-50</td><td>30FA:1440</td><td><span class="ok">Supported</span></td></tr>
+              <tr><td>ZELOTES T-50, other revision</td><td>30FA:1E01</td><td><span class="maybe">Detected, untested</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Have the <code>1E01</code> revision? <a href="https://github.com/ripDZL/T-50-Control/issues/new/choose">Open an issue</a> with the output of <code>t50-cli dump</code>; it helps confirm it.</p>
+      </div>
+    </section>
+
+    <section id="safety" class="safety">
+      <div class="wrap narrow">
+        <h2 class="section-title">Built not to brick your mouse</h2>
+        <ul class="checks">
+          <li><strong>Never writes firmware or the mouse's identity.</strong> The memory header that holds the USB IDs is never written.</li>
+          <li><strong>Writes only what it understands.</strong> Only the known settings areas, and only the parts that changed.</li>
+          <li><strong>Backs up, then checks its work.</strong> Every Apply saves a backup first and reads each written block back from the mouse.</li>
+          <li><strong>Open source.</strong> MIT licensed. Every download is built from the published code by GitHub Actions and listed with its SHA-256 checksum.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="install" class="install">
+      <div class="wrap narrow">
+        <h2 class="section-title">Install in a minute</h2>
+        <ol class="steps">
+          <li><strong>Download the zip</strong> from the <a class="js-download" href="https://github.com/ripDZL/T-50-Control/releases/latest">latest release</a>.</li>
+          <li><strong>Unzip it</strong> somewhere you can write to, like Documents. Not Program Files.</li>
+          <li><strong>Close the official Gaming Mouse software</strong>, including its tray icon, then run <code>t50-control.exe</code>.</li>
+        </ol>
+        <p class="note">The exe isn't code-signed yet, so Windows SmartScreen may warn the first time. Click <em>More info</em>, then <em>Run anyway</em>. To check the download, compare <code>Get-FileHash</code> in PowerShell with the checksum on the release page.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="wrap narrow">
+        <h2 class="section-title">Questions</h2>
+        <details>
+          <summary>Is this made by ZELOTES?</summary>
+          <p>No. T-50 Control is an independent, open-source project. It talks to the mouse the same way the official "Gaming Mouse 3.0" software does.</p>
+        </details>
+        <details>
+          <summary>Can I keep the official software running?</summary>
+          <p>Close it first, including its tray icon. The mouse has one command buffer, and two programs talking to it at once garble each other's reads.</p>
+        </details>
+        <details>
+          <summary>Do my settings stay when T-50 Control is closed?</summary>
+          <p>Yes. Everything you Apply is stored in the mouse itself, so it works on any PC without the app. Only the live effects on the Effects page need the app to be open.</p>
+        </details>
+        <details>
+          <summary>Where are my settings and backups?</summary>
+          <p>In the <code>data</code> folder next to the exe. Nothing goes in the registry. To remove T-50 Control, delete the folder.</p>
+        </details>
+        <details>
+          <summary>I changed a button and nothing happened.</summary>
+          <p>The T-50 keeps two button groups and the mode button under the mouse switches between them (the light flashes red for group A, blue for group B). Edit the group marked active on the Buttons page.</p>
+        </details>
+        <details>
+          <summary>Can I bind keyboard keys or macros?</summary>
+          <p>Not yet. Keys and macros made in the official software are shown on the Buttons page; editing them is the next big feature.</p>
+        </details>
+        <details>
+          <summary>Something doesn't work. What should I send?</summary>
+          <p><a href="https://github.com/ripDZL/T-50-Control/issues/new/choose">Open a bug report</a> and attach <code>data\t50-control.log</code>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <div class="foot-brand">
+        <img src="img/t50.png" alt="" width="44" height="44">
+        <p>T-50 Control is open source under the MIT licence.<br>Unofficial; not made by or affiliated with ZELOTES.</p>
+      </div>
+      <nav class="foot-links" aria-label="Project">
+        <a href="https://github.com/ripDZL/T-50-Control">GitHub</a>
+        <a href="https://github.com/ripDZL/T-50-Control/releases">Releases</a>
+        <a href="https://github.com/ripDZL/T-50-Control/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/ripDZL/T-50-Control/issues/new/choose">Report a problem</a>
+        <a href="https://ripdzl.github.io/Kraken-Control/">Kraken Control</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

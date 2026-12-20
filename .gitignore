@@ -1,0 +1,7 @@
+/target
+/dist
+*.log
+# memory backups written by dump / set --write
+*.bin
+__pycache__/
+*.mem

@@ -1,0 +1,54 @@
+[package]
+name = "t50-control"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "T-50 Control: native config tool for the ZELOTES T-50 mouse"
+
+[lib]
+name = "t50_control"
+path = "src/lib.rs"
+
+# GUI. The command-line tool is src/bin/t50-cli.rs.
+[[bin]]
+name = "t50-control"
+path = "src/main.rs"
+
+[features]
+# Type-check the Win32 code on non-Windows hosts (cargo check / clippy only; never links).
+check-win = []
+
+[dependencies]
+t50-proto = { path = "../crates/t50-proto" }
+# Software renderer (soft.rs, from Kraken Control): window + input without eframe's OpenGL. Same versions eframe uses.
+egui-winit = { version = "=0.31.1", default-features = false, features = ["clipboard"] }
+winit = { version = "=0.30.13", default-features = false, features = ["rwh_06"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Buttons page drawing (res/t50-mouse.png). Already in the tree via eframe.
+png = "0.18"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Storage_FileSystem",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_Media",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+] }
+
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "=0.31.1", default-features = false, features = ["glow"] }
+softbuffer = { version = "=0.4.6", default-features = false }
+
+[target.'cfg(not(windows))'.dependencies]
+eframe = { version = "=0.31.1", default-features = false, features = ["glow", "x11"] }
+softbuffer = { version = "=0.4.6", default-features = false, features = ["x11", "x11-dlopen"] }
+
+[dev-dependencies]
+# Font tests (theme.rs): glyph coverage and widths. Same crate egui renders with.
+ab_glyph = "0.2"

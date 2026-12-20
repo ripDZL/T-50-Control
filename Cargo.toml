@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/t50-proto", "app"]
+
+[workspace.package]
+version = "0.7.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/ripDZL/T-50-Control"
+homepage = "https://ripdzl.github.io/T-50-Control/"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,8 @@
+[package]
+name = "t50-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ZELOTES T-50 mouse wire protocol (VID 30FA): config-memory frames and image decoding"
+
+[dependencies]

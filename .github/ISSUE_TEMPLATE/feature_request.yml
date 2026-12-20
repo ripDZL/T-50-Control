@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest something T-50 Control should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+      description: Describe what you want to do and why.
+    validations:
+      required: true
+  - type: dropdown
+    id: official
+    attributes:
+      label: Can the official ZELOTES software do this?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure

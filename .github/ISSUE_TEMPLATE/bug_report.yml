@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in T-50 Control doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The log file helps most: it's `t50-control.log` in the `data` folder next to the exe (portable), or in `%LOCALAPPDATA%\T50Control\`.
+  - type: dropdown
+    id: mouse
+    attributes:
+      label: Mouse
+      description: The USB ID is shown by `t50-cli list`, or in Device Manager under the mouse's Hardware IDs.
+      options:
+        - ZELOTES T-50 (30FA:1440)
+        - ZELOTES T-50 (30FA:1E01)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: T-50 Control version
+      description: Shown at the bottom of the sidebar.
+      placeholder: "0.7.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Was the official Gaming Mouse software running at the same time?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log and dump
+      description: Drag `t50-control.log` here. For wrong settings, the output of `t50-cli dump` helps too.
