@@ -128,8 +128,8 @@ impl App {
             // The dump has the LEDs off; show an effect so the Lighting page has something to edit.
             base.led.set_effect(Some(3));
             // Factory mode button (profile loop) in both groups; the dump's were user changes.
-            for g in 0..image::GROUPS {
-                base.buttons[g][8].code = PROFILE_LOOP;
+            for group in &mut base.buttons {
+                group[8].code = PROFILE_LOOP;
             }
             app.dev = Some(Device { image, base, status: Status([7, 0, 0x6A, 0x09, 0x4A, 0, 0x03, 0x2B]), pid: 0x1440 });
             app.edit = Some(base);

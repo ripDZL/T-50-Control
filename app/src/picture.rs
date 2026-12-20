@@ -19,7 +19,9 @@ pub(crate) fn decode(png: &[u8]) -> Option<Decoded> {
         return None;
     }
     let px = buf[..info.buffer_size()]
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .map(|p| {
             let a = p[3] as u16;
             [p[0] as u16 * a / 255, p[1] as u16 * a / 255, p[2] as u16 * a / 255, a]

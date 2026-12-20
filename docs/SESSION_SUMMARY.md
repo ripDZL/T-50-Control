@@ -4,7 +4,7 @@
 - Objective: Rust replacement for the official T-50 driver, Kraken Control style.
 - Done: protocol RE (docs/protocol-t50.md), `t50-proto`, CLI, GUI (DPI, buttons both groups, lighting, effects, settings/About). Tests/clippy/check-win clean.
 - Hardware read + write verified (PID 1440); per-group rebinding confirmed on hardware.
-- Repo: github.com/ripDZL/T-50-Control. Release zip built by `.github/workflows/release.yml` on tag push (draft, then publish). Site: `pages.yml`.
+- Repo: github.com/ripDZL/T-50-Control. Release zip built by `.github/workflows/release.yml` (tag push, or Actions > Release > Run workflow with a new tag: creates it after test+build) as a draft, then publish. Site: `pages.yml` (Pages source must be "GitHub Actions"). Agent proxy refuses tag pushes and repo-settings/release API writes: tags and releases are started by the user in the browser.
 - Windows builds: `t50.cmd` / `packaging\package.ps1`. Linux CI cannot cross-compile for Windows.
 
 ## Decisions
